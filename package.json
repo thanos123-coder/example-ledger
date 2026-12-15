@@ -1,0 +1,19 @@
+{
+  "name": "example-ledger",
+  "version": "0.2.0",
+  "description": "Turn changes to CLI option vocabularies into a migration queue for published examples.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "example-ledger": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

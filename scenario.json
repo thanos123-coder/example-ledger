@@ -1,0 +1,55 @@
+{
+  "title": "The legacy option gets a replacement",
+  "note": "Map --legacy to --compat. Old now gets the preview “run --compat”, while Help still has a duplicate --dest and no preview.",
+  "input": {
+    "rules": [
+      {
+        "flag": "--out",
+        "next": "--dest"
+      },
+      {
+        "flag": "--file",
+        "next": "--out"
+      },
+      {
+        "flag": "--legacy",
+        "next": "--compat"
+      }
+    ],
+    "examples": [
+      {
+        "page": "Intro",
+        "command": "run --file=data"
+      },
+      {
+        "page": "Help",
+        "command": "run --out a --dest b"
+      },
+      {
+        "page": "Old",
+        "command": "run --legacy"
+      }
+    ]
+  },
+  "table": "queue",
+  "expected": [
+    {
+      "page": "Intro",
+      "command": "run --file=data",
+      "status": "proposed",
+      "preview": "run --dest=data"
+    },
+    {
+      "page": "Help",
+      "command": "run --out a --dest b",
+      "status": "duplicate --dest",
+      "preview": ""
+    },
+    {
+      "page": "Old",
+      "command": "run --legacy",
+      "status": "proposed",
+      "preview": "run --compat"
+    }
+  ]
+}

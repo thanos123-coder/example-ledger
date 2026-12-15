@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "flag": "--out",
+      "next": "--dest"
+    },
+    {
+      "flag": "--file",
+      "next": "--out"
+    },
+    {
+      "flag": "--legacy",
+      "next": ""
+    }
+  ],
+  "examples": [
+    {
+      "page": "Intro",
+      "command": "run --file=data"
+    },
+    {
+      "page": "Help",
+      "command": "run --out a --dest b"
+    },
+    {
+      "page": "Old",
+      "command": "run --legacy"
+    }
+  ]
+}

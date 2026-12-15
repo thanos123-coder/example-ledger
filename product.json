@@ -1,0 +1,33 @@
+{
+  "name": "Example Ledger",
+  "slug": "example-ledger",
+  "job": "Turn changes to CLI option vocabularies into a migration queue for published examples.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A documentation maintainer is changing --out to --dest through an older intermediate name. Some examples already include the final option, so a bulk replacement would create duplicates.",
+  "tables": {
+    "rules": "flag is an exact long option, next is its replacement or empty text for removal.",
+    "examples": "page is a source reference and command is one line containing space-separated tokens."
+  },
+  "method": "Trace replacement chains including equals-style values, detect cycles and removals, and flag duplicate resulting options. Preserve simple literal quoted values. Hold unsupported syntax such as substitutions, mixed quoting or pipelines for review. Preserve the old command and issue a preview only for supported unambiguous examples.",
+  "handoff": "Review the page queue with the writer. Try another mapping and compare unresolved examples before copying any text.",
+  "limits": "This deliberately limited tokenizer never executes a command. Option values, positional semantics and shell quoting need human review.",
+  "checks": "A chained rename preserves an attached value. A removal blocks a preview. An existing replacement creates a duplicate warning.",
+  "pilot": "Sample changed pages and compare reviewer time and missed conflicts with a global text replacement.",
+  "review": {
+    "change": "Added first-error diagnostics with argument position, column, literal token and reason for unsupported command syntax.",
+    "guide": "Use syntaxReview to find the first token that prevents a preview. Arguments count the command name as one. Column uses one-based UTF-16 positions. A blank command reports argument zero.",
+    "test": "A quoted value with spaces counts as one argument. The next pipe is reported at its exact column as argument three. Unclosed quotes and malformed options have separate reasons.",
+    "limit": "The diagnostic covers the first syntax problem per example. Rename conflicts and removed options stay in queue and tokens. No command is executed."
+  },
+  "upgrade": {
+    "table": "tokens",
+    "title": "Review option changes by argument",
+    "guide": "Find each long option with its one-based example and argument number. Inspect every line marked review in the queue before copying anything. Literal quoted values retain their original spacing.",
+    "example": "The command run --file=\"draft report.txt\" becomes run --dest=\"draft report.txt\". A quoted argument containing use --file stays unchanged.",
+    "change": "Added a source-preserving tokenizer for simple quoted literals and a per-option migration audit.",
+    "limit": "The restricted grammar accepts simple text and spaces inside quotes. It withholds ambiguous forms, pipelines, escapes and shell expansion. Nothing is executed."
+  },
+  "tip": "Inspect commands containing a standalone double dash manually. Later words are positional arguments even if they resemble renamed options."
+}
